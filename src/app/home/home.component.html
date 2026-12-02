@@ -1,49 +1,57 @@
-<section class="home-page container" aria-label="Home">
-  <aside class="sidebar" role="complementary" aria-label="Profile summary">
-    <img src="../assets/myImage2.jpeg" alt="Profile photo" class="avatar" loading="lazy">
-    <h2 class="name">Aless Hosry, PhD</h2>
-    <p class="role"> Research Engineer specialized in software analysis</p>
-
-    <!-- <blockquote class="quote" aria-hidden="false">"{{ content?.quote }}"</blockquote> -->
-    <p class="description-bio-custom" [innerHTML]="content?.bio"></p>
-    <a class="btn btn-download" href="/assets/CV-AlessHosry.pdf" download>Download CV</a>
-  </aside>
-
-  <main class="content" role="main">
-    <div class="sections-container">
-      <section class="section-column" aria-labelledby="experience">
-        <h3 id="experience" class="section-title">Experience</h3>
-        <p class="section-intro" [innerHTML]="content?.experienceIntro"></p>
-        <div class="cards">
-          <article *ngFor="let exp of content?.experience" class="card" aria-label="Experience item">
-            <header class="card-header">
-              <strong>{{ exp.title }}</strong>
-              <div class="card-title-meta">
-                <span class="institute">💼 {{ exp.institute }}</span>
-                <span class="location">📍 {{ exp.location }}</span>
-              </div>
-            </header>
-            <div class="card-body" [innerHTML]="exp.description"></div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section-column" aria-labelledby="education">
-        <h3 id="education" class="section-title">Education</h3>
-        <p class="section-intro" [innerHTML]="content?.educationIntro"></p>
-        <div class="cards">
-          <article *ngFor="let edu of content?.education" class="card" aria-label="Education item">
-            <header class="card-header">
-              <strong>{{ edu.title }}</strong>
-              <div class="card-title-meta">
-                <span class="institute">🎓 {{ edu.institute }}</span>
-                <span class="location">📍 {{ edu.location }}</span>
-              </div>
-            </header>
-            <div class="card-body" [innerHTML]="edu.description"></div>
-          </article>
-        </div>
-      </section>
+<main class="page">
+  <section class="hero" aria-label="Introduction">
+    <img src="assets/myImage2.jpeg" alt="Portrait of Aless Hosry" class="hero-photo" width="168" height="168">
+    <div class="hero-body">
+      <span class="eyebrow">Research Engineer · Software analysis</span>
+      <h1 class="page-title">Aless Hosry, PhD</h1>
+      <p class="page-lede prose" [innerHTML]="content?.bio"></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/assets/CV-AlessHosry.pdf" download>
+          <fa-icon [icon]="faFileArrowDown"></fa-icon> Download CV
+        </a>
+        <a class="btn btn-ghost" routerLink="/publications">Publications</a>
+        <app-social-links></app-social-links>
+      </div>
     </div>
-  </main>
-</section>
+  </section>
+
+  <section class="section" aria-labelledby="experience">
+    <div class="section-head">
+      <h2 id="experience" class="section-title">Experience</h2>
+    </div>
+    <p class="section-intro prose" [innerHTML]="content?.experienceIntro"></p>
+    <ol class="timeline">
+      <li *ngFor="let exp of content?.experience" class="timeline-item">
+        <div class="timeline-date">{{ split(exp.title).period }}</div>
+        <div class="timeline-body">
+          <h3 class="card-title">{{ split(exp.title).title }}</h3>
+          <div class="meta">
+            <span class="meta-item"><fa-icon [icon]="faBriefcase"></fa-icon>{{ exp.institute }}</span>
+            <span class="meta-item"><fa-icon [icon]="faLocationDot"></fa-icon>{{ exp.location }}</span>
+          </div>
+          <div class="prose timeline-text" [innerHTML]="exp.description"></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="education">
+    <div class="section-head">
+      <h2 id="education" class="section-title">Education</h2>
+    </div>
+    <p class="section-intro prose" [innerHTML]="content?.educationIntro"></p>
+    <ol class="timeline">
+      <li *ngFor="let edu of content?.education" class="timeline-item">
+        <div class="timeline-date">{{ split(edu.title).period }}</div>
+        <div class="timeline-body">
+          <h3 class="card-title">{{ split(edu.title).title }}</h3>
+          <div class="meta">
+            <span class="meta-item"><fa-icon [icon]="faGraduationCap"></fa-icon>{{ edu.institute }}</span>
+            <span class="meta-item"><fa-icon [icon]="faLocationDot"></fa-icon>{{ edu.location }}</span>
+          </div>
+          <div class="prose timeline-text" [innerHTML]="edu.description"></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+</main>

@@ -1,49 +1,41 @@
-<div class="page-container-custom">
-    <ng-container *ngFor="let company of companies">
-        <section class="company-section" [class.expanded]="isCompanyExpanded(company)">
-            <div class="company-header" (click)="toggleCompanyExpanded(company)">
-                <div class="company-header-content" style="display: flex; align-items: center; gap: 12px;">
-                    <h2 class="company-name" style="margin: 0;">{{company.name}}</h2>
-                    <span class="company-badge">{{company.projects.length}} project{{company.projects.length !== 1 ? 's'
-                        : ''}}</span>
-                    <span class="company-expand-indicator">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg>
-                    </span>
-                </div>
-                <div *ngIf="company.description" class="company-description">
-                    {{company.description}}
-                </div>
-            </div>
+<main class="page">
+  <header class="page-header">
+    <span class="eyebrow">Work</span>
+    <h1 class="page-title">Projects</h1>
+    <p class="page-lede">Tools, platforms and applications I have built or contributed to, from software-analysis research at Inria and Berger-Levrault to industrial applications in insurance.</p>
+  </header>
 
-            <div class="projects-container" *ngIf="isCompanyExpanded(company)">
-                <div class="project-item" *ngFor="let project of company.projects"
-                    [class.expanded]="isExpanded(project)" (click)="toggleExpanded(project)">
-                    <div class="project-header">
-                        <h3 class="project-title">{{ project.title }}</h3>
-                        <span class="expand-indicator">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                        </span>
-                    </div>
-                    <div class="project-body">
-                        <p class="project-description" [class.truncated]="!isExpanded(project)">{{ project.description
-                            }}</p>
-                        <div class="project-footer">
-                            <a *ngIf="project.link" [href]="project.link" target="_blank" rel="noopener noreferrer"
-                                class="project-link" (click)="$event.stopPropagation()">
-                                🔗 View Project
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <section class="section" *ngFor="let company of companies" [attr.aria-label]="splitName(company.name).name">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">{{ splitName(company.name).name }}</h2>
+        <div class="company-period" *ngIf="splitName(company.name).period">{{ splitName(company.name).period }}</div>
+      </div>
+      <span class="section-count">{{ company.projects.length }} project{{ company.projects.length !== 1 ? 's' : '' }}</span>
+    </div>
 
-            <div *ngIf="company.projects.length === 0" class="no-projects">No projects to show.</div>
-        </section>
-    </ng-container>
-</div>
+    <div class="section-intro" *ngIf="company.description">
+      <p class="prose" [class.clamp-3]="!isCompanyExpanded(company)">{{ company.description }}</p>
+      <button type="button" class="toggle" [attr.aria-expanded]="isCompanyExpanded(company)"
+              (click)="toggleCompanyExpanded(company)">
+        {{ isCompanyExpanded(company) ? 'Show less' : 'Read more' }} <fa-icon [icon]="faChevronDown"></fa-icon>
+      </button>
+    </div>
+
+    <div class="grid-2" *ngIf="company.projects.length; else noProjects">
+      <article class="card is-interactive project" *ngFor="let project of company.projects">
+        <h3 class="card-title">{{ project.title }}</h3>
+        <p class="prose project-text" [class.clamp-3]="!isExpanded(project)">{{ project.description }}</p>
+        <div class="actions">
+          <button type="button" class="toggle" [attr.aria-expanded]="isExpanded(project)" (click)="toggleExpanded(project)">
+            {{ isExpanded(project) ? 'Show less' : 'Read more' }} <fa-icon [icon]="faChevronDown"></fa-icon>
+          </button>
+          <a *ngIf="project.link" class="link-arrow" [href]="project.link" target="_blank" rel="noopener noreferrer">
+            View project <fa-icon [icon]="faArrowRight"></fa-icon>
+          </a>
+        </div>
+      </article>
+    </div>
+    <ng-template #noProjects><div class="empty-state">No projects to show.</div></ng-template>
+  </section>
+</main>

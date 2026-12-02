@@ -1,38 +1,54 @@
-<section class="posts-videos-page container" aria-label="Posts and Videos">
-    <main class="posts-videos-content" role="main">
-        <div class="page-header">
-            <h1 class="section-title">Posts & Videos</h1>
-            <p class="section-description">Thoughts, articles, and video content from YouTube or LinkedIn</p>
+<main class="page">
+  <header class="page-header">
+    <span class="eyebrow">Writing &amp; Talks</span>
+    <h1 class="page-title">Posts &amp; Videos</h1>
+    <p class="page-lede">Articles, interviews and recorded talks, published on research blogs, YouTube and LinkedIn.</p>
+  </header>
+
+  <section class="section" aria-labelledby="posts-title">
+    <div class="section-head">
+      <h2 id="posts-title" class="section-title">Posts</h2>
+      <span class="section-count">{{ posts.length }}</span>
+    </div>
+    <div class="empty-state" *ngIf="posts.length === 0">No posts added yet.</div>
+    <div class="stack">
+      <article class="card is-interactive" *ngFor="let post of posts">
+        <div class="meta item-meta" *ngIf="getPostDate(post)">
+          <span class="meta-item"><fa-icon [icon]="faCalendar"></fa-icon>{{ getPostDate(post) }}</span>
         </div>
-
-        <div class="content-grid">
-            <section class="content-section" aria-label="Posts">
-                <h2 class="content-title">Posts</h2>
-                <div class="empty-state" *ngIf="posts.length === 0">No posts added yet.</div>
-
-                <article class="content-card" *ngFor="let post of posts">
-                    <div class="item-date" *ngIf="getPostDate(post)">{{ getPostDate(post) }}</div>
-                    <h3 class="card-title">{{ post.title }}</h3>
-                    <p class="card-text">{{ getPostPreview(post) }}</p>
-                    <a [href]="post.link" target="_blank" rel="noopener noreferrer" class="content-link">
-                        Read full post
-                    </a>
-                </article>
-            </section>
-
-            <section class="content-section" aria-label="Videos">
-                <h2 class="content-title">Videos</h2>
-                <div class="empty-state" *ngIf="videos.length === 0">No videos added yet.</div>
-
-                <article class="content-card video-card" *ngFor="let video of videos">
-                    <div class="video-meta">{{ getVideoPlatform(video) }}</div>
-                    <div class="item-date" *ngIf="getVideoDate(video)">{{ getVideoDate(video) }}</div>
-                    <h3 class="card-title">{{ video.title }}</h3>
-                    <a [href]="video.link" target="_blank" rel="noopener noreferrer" class="content-link">
-                        Watch video
-                    </a>
-                </article>
-            </section>
+        <h3 class="card-title">{{ post.title }}</h3>
+        <p class="prose excerpt" *ngIf="getPostPreview(post)">{{ getPostPreview(post) }}</p>
+        <div class="actions">
+          <a [href]="post.link" target="_blank" rel="noopener noreferrer" class="link-arrow">
+            Read post <fa-icon [icon]="faArrowRight"></fa-icon>
+          </a>
         </div>
-    </main>
-</section>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="videos-title">
+    <div class="section-head">
+      <h2 id="videos-title" class="section-title">Videos</h2>
+      <span class="section-count">{{ videos.length }}</span>
+    </div>
+    <div class="empty-state" *ngIf="videos.length === 0">No videos added yet.</div>
+    <div class="grid-2">
+      <article class="card is-interactive" *ngFor="let video of videos">
+        <div class="meta item-meta">
+          <span class="tag">
+            <fa-icon [icon]="getVideoPlatform(video) === 'YouTube' ? faYoutube : getVideoPlatform(video) === 'LinkedIn' ? faLinkedin : faPlay"></fa-icon>
+            {{ getVideoPlatform(video) }}
+          </span>
+          <span class="meta-item" *ngIf="getVideoDate(video)"><fa-icon [icon]="faCalendar"></fa-icon>{{ getVideoDate(video) }}</span>
+        </div>
+        <h3 class="card-title">{{ video.title }}</h3>
+        <div class="actions">
+          <a [href]="video.link" target="_blank" rel="noopener noreferrer" class="link-arrow">
+            Watch video <fa-icon [icon]="faArrowRight"></fa-icon>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>

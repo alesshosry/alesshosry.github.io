@@ -1,46 +1,22 @@
-<!-- <div class="toolbar-container">
-    <mat-toolbar>
-        <button mat-button routerLink="/">Home</button>
-        <button mat-button routerLink="/teaching">Teaching</button>
-        <button mat-button routerLink="/publications">Publications</button>
-        <button mat-button routerLink="/projects">Projects</button>
-        <button mat-button routerLink="/contactMe">Contact Me</button> 
-    </mat-toolbar>
-    
-  </div> -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" routerLink="/" (click)="close()">
+      <span class="brand-mark" aria-hidden="true">AH</span>
+      <span class="brand-name">Aless Hosry</span>
+    </a>
 
-<!-- <nav class="navbar navbar-expand-lg bg-body-tertiary" > -->
-<nav class="navbar bg-body-custom navbar-expand-lg " data-bs-theme="dark">
-  <div class="container-fluid ">
-    <!-- <span class="navbar-brand" >Aless Hosry</span> -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
-      aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
+    <button class="menu-button" type="button" (click)="open = !open"
+            [attr.aria-expanded]="open" aria-controls="site-nav" aria-label="Toggle navigation">
+      <fa-icon [icon]="open ? faXmark : faBars"></fa-icon>
     </button>
-    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav nav-bar-custom">
-        <a class="nav-link" aria-current="page" routerLink="/">Home</a>
-        <a class="nav-link" routerLink="/teaching">Teaching/Mentoring</a>
-        <a class="nav-link" routerLink="/publications">Publications</a>
-        <a class="nav-link" routerLink="/projects">Projects</a>
-        <a class="nav-link" routerLink="/posts-videos">Posts & Videos</a>
-        <!-- <a class="nav-link" routerLink="/contactMe">Contact Me</a>   -->
-      </div>
-      <form class="d-flex-custom">
 
-        <!-- <a href="https://twitter.com/AlessHosry" target="_blank"><fa-icon [icon]="faTwitter" class="social-media-icon-custom"></fa-icon></a> -->
-        <a href="https://www.linkedin.com/in/aless-hosry-697791186" target="_blank"><fa-icon [icon]="faLinkedin"
-            class="social-media-icon-custom"></fa-icon></a>
-        <a href="https://github.com/alesshosry" target="_blank"><fa-icon [icon]="faGithub"
-            class="social-media-icon-custom"></fa-icon></a>
-        <a href="https://stackoverflow.com/users/5184636/aless-hosry" target="_blank"><fa-icon [icon]="faStackOverflow"
-            class="social-media-icon-custom"></fa-icon></a>
-        <a href="https://www.researchgate.net/profile/Aless-Hosry" target="_blank"><fa-icon [icon]="faResearchgate"
-            class="social-media-icon-custom"></fa-icon></a>
-        <a href="https://scholar.google.com/citations?hl=en&user=SWkBYn0AAAAJ" target="_blank"><fa-icon
-            [icon]="faGraduationCap" class="social-media-icon-custom"></fa-icon></a>
-        <!-- <a href="https://www.facebook.com/profile.php?id=100005572725852" target="_blank"><fa-icon [icon]="faFacebook" class="social-media-icon-custom"></fa-icon></a>  -->
-      </form>
-    </div>
+    <nav id="site-nav" class="site-nav" [class.is-open]="open" aria-label="Main">
+      <a *ngFor="let l of links" class="nav-link" [routerLink]="l.path"
+         routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: l.path === '/' }"
+         (click)="close()">{{ l.label }}</a>
+      <a class="nav-cv" href="/assets/CV-AlessHosry.pdf" target="_blank" rel="noopener">
+        <fa-icon [icon]="faFileArrowDown"></fa-icon> CV
+      </a>
+    </nav>
   </div>
-</nav>
+</header>

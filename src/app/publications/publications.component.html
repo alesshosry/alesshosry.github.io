@@ -1,49 +1,35 @@
-<section class="publications-page container" aria-label="Publications">
-  <main class="publications-content" role="main">
-    <div class="publications-header">
-      <h1 class="section-title">Publications</h1>
-      <p class="section-description">Research papers, conference presentations, and technical contributions</p>
-    </div>
+<main class="page">
+  <header class="page-header">
+    <span class="eyebrow">Research</span>
+    <h1 class="page-title">Publications</h1>
+    <p class="page-lede">Peer-reviewed papers, workshop contributions and talks on software analysis, external dependencies and model-driven engineering.</p>
+  </header>
 
-    <div class="timeline">
-      <div class="timeline-year-group" *ngFor="let group of groupedPublications">
-        <div class="timeline-year-marker">
-          <div class="year-badge">{{ group.year }}</div>
+  <section class="year-group" *ngFor="let group of groupedPublications" [attr.aria-label]="group.year">
+    <h2 class="year-label">{{ group.year }}</h2>
+
+    <div class="stack">
+      <article class="card is-interactive" *ngFor="let pub of group.publications">
+        <div class="meta pub-meta">
+          <span class="tag" [class.is-warm]="getPublicationType(pub) === 'journal'">{{ getPublicationTypeLabel(pub) }}</span>
+          <span class="meta-item" *ngIf="pub.place"><fa-icon [icon]="faLocationDot"></fa-icon>{{ pub.place }}</span>
         </div>
+        <h3 class="card-title">{{ pub.title }}</h3>
+        <p class="venue">{{ pub.conference }}</p>
 
-        <div class="year-publications">
-          <div class="timeline-item" *ngFor="let pub of group.publications">
-            <div class="timeline-content">
-              <div class="publication-card" [class.expanded]="isExpanded(pub)" (click)="toggleExpanded(pub)">
-                <div class="publication-header">
-                  <div class="publication-meta">
-                    <span [class]="'publication-type type-' + getPublicationType(pub)">
-                      {{ getPublicationTypeLabel(pub) }}
-                    </span>
-                    <span class="publication-location" *ngIf="pub.place">📍 {{ pub.place }}</span>
-                  </div>
-                  <h3 class="publication-title">{{ pub.title }}</h3>
-                  <p class="publication-conference">{{ pub.conference }}</p>
-                </div>
+        <p class="prose abstract" *ngIf="isExpanded(pub)">{{ pub.description }}</p>
 
-                <div class="publication-description" *ngIf="isExpanded(pub)">
-                  <p>{{ pub.description }}</p>
-                </div>
-
-                <div class="publication-footer" *ngIf="isExpanded(pub)">
-                  <a mat-flat-button [href]="pub.link" target="_blank" rel="noopener noreferrer">
-                    🔗 View Publication
-                  </a>
-                </div>
-
-                <div class="expand-icon" [class.rotated]="isExpanded(pub)">
-                  <span>▼</span>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="actions">
+          <button *ngIf="pub.description" type="button" class="toggle"
+                  [attr.aria-expanded]="isExpanded(pub)" (click)="toggleExpanded(pub)">
+            {{ isExpanded(pub) ? 'Hide abstract' : 'Show abstract' }}
+            <fa-icon [icon]="faChevronDown"></fa-icon>
+          </button>
+          <a *ngIf="pub.link" class="link-arrow" [href]="pub.link" target="_blank" rel="noopener noreferrer">
+            Read paper <fa-icon [icon]="faArrowRight"></fa-icon>
+          </a>
         </div>
-      </div>
+      </article>
     </div>
-  </main>
-</section>
+  </section>
+</main>

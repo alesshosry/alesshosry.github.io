@@ -29,9 +29,14 @@
                 "link": "https://github.com/Evref-BL/FamixTypeScriptModelUpdater"
             },
             {
-                "title": "FASTXML",
-                "description": "FASTXML is a recently created project that integrates with Moose and leverages the Tree-Sitter parser to analyze XML source code in Pharo.",
-                "link": "https://github.com/Evref-BL/FASTXML"
+                "title": "FAST Metamodels",
+                "description": "A family of FAST metamodels generated automatically using Pharo-Tree-Sitter and integrated with Moose, covering XML, HTML, CSS, SCSS, YAML and Angular templates (FAST-Angular, based on tree-sitter-angular). Together they extend Moose's ability to analyze the many languages found in modern web projects.",
+                "link": "https://github.com/orgs/Evref-BL/repositories?q=FAST"
+            },
+            {
+                "title": "Famix-Angular",
+                "description": "Famix-Angular is a Famix metamodel for Angular. It is the first project of its kind to model a framework rather than a programming language, capturing Angular concepts to support the analysis of Angular applications. The project is still under active development and experimentation.",
+                "link": "https://github.com/Evref-BL/Famix-Angular"
             }
         ]
     },

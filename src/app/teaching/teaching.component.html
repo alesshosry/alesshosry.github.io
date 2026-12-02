@@ -1,82 +1,45 @@
-<section class="teaching-page container" aria-label="Teaching">
-    <main class="teaching-content" role="main">
-        <div class="teaching-header">
-            <h1 class="section-title">Teaching & Mentoring</h1>
-            <!-- <blockquote class="quote">{{ content?.quote }}</blockquote> -->
-            <p class="description-bio-custom" [innerHTML]="content?.bio"></p>
-        </div>
+<main class="page">
+  <header class="page-header">
+    <span class="eyebrow">Teaching &amp; Mentoring</span>
+    <h1 class="page-title">Sharing what I know</h1>
+    <p class="page-lede prose" [innerHTML]="content?.bio"></p>
+  </header>
 
-        <!-- Parallel Columns Container -->
-        <div class="experience-columns">
-            <!-- Teaching Experience Section -->
-            <div class="experience-section" *ngIf="content?.teachingExperience">
-                <h2 class="section-subtitle">{{ content?.teachingExperience?.sectionTitle }}</h2>
+  <ng-container *ngFor="let block of blocks">
+    <section class="section" *ngIf="block.data as data" [attr.aria-label]="data.sectionTitle">
+      <div class="section-head">
+        <h2 class="section-title">{{ data.sectionTitle }}</h2>
+      </div>
 
-                <div *ngFor="let experience of content?.teachingExperience?.experiences" class="experience-card">
-                    <div class="experience-header">
-                        <h3 class="experience-role">{{ experience.role }}</h3>
-                        <p class="experience-location">📍 {{ experience.location }}</p>
-                    </div>
+      <div class="stack">
+        <article class="card" *ngFor="let exp of data.experiences">
+          <h3 class="card-title">{{ exp.role }}</h3>
+          <div class="meta exp-meta">
+            <span class="meta-item"><fa-icon [icon]="faLocationDot"></fa-icon>{{ exp.location }}</span>
+          </div>
 
-                    <div *ngIf="experience.description" class="experience-description">
-                        <p [innerHTML]="experience.description"></p>
-                    </div>
+          <div *ngIf="exp.description" class="prose" [innerHTML]="exp.description"></div>
 
-                    <div *ngIf="experience.responsibilities" class="experience-responsibilities">
-                        <h4 class="responsibility-title">Key Responsibilities</h4>
-                        <p [innerHTML]="experience.responsibilities"></p>
-                    </div>
+          <div *ngIf="exp.responsibilities" class="sub">
+            <h4 class="sub-title">Key responsibilities</h4>
+            <div class="prose" [innerHTML]="exp.responsibilities"></div>
+          </div>
 
-                    <div class="teaching-courses">
-                        <h4 class="courses-title">Courses Taught</h4>
-                        <div class="courses-timeline">
-                            <div *ngFor="let course of experience.courses" class="course-card">
-                                <div class="course-name">{{ course.course }}</div>
-                                <div class="course-meta">
-                                    <span class="course-period">📅 {{ course.period }}</span>
-                                    <span class="course-level">👥 {{ course.level }}</span>
-                                    <span class="course-language">💻 {{ course.language }}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+          <div class="sub" *ngIf="exp.courses?.length">
+            <h4 class="sub-title">{{ block.listTitle }}</h4>
+            <ul class="course-list">
+              <li *ngFor="let c of exp.courses" class="course">
+                <div class="course-name">{{ c.course || c.subject }}</div>
+                <div class="meta">
+                  <span class="meta-item"><fa-icon [icon]="faCalendar"></fa-icon>{{ c.period }}</span>
+                  <span class="meta-item"><fa-icon [icon]="faUserGroup"></fa-icon>{{ c.level }}</span>
+                  <span class="tag" *ngIf="c.language"><fa-icon [icon]="faCode"></fa-icon>{{ c.language }}</span>
                 </div>
-            </div>
-
-            <!-- Supervising Experience Section -->
-            <div class="experience-section" *ngIf="content?.supervisingExperience">
-                <h2 class="section-subtitle">{{ content?.supervisingExperience?.sectionTitle }}</h2>
-
-                <div *ngFor="let experience of content?.supervisingExperience?.experiences" class="experience-card">
-                    <div class="experience-header">
-                        <h3 class="experience-role">{{ experience.role }}</h3>
-                        <p class="experience-location">📍 {{ experience.location }}</p>
-                    </div>
-
-                    <div *ngIf="experience.description" class="experience-description">
-                        <p [innerHTML]="experience.description"></p>
-                    </div>
-
-                    <div *ngIf="experience.responsibilities" class="experience-responsibilities">
-                        <h4 class="responsibility-title">Key Responsibilities</h4>
-                        <p [innerHTML]="experience.responsibilities"></p>
-                    </div>
-
-                    <div class="supervising-projects">
-                        <h4 class="projects-title">Supervised Projects</h4>
-                        <div class="projects-timeline">
-                            <div *ngFor="let project of experience.courses" class="project-card">
-                                <div class="project-name">{{ project.subject }}</div>
-                                <div class="project-meta">
-                                    <span class="project-period">📅 {{ project.period }}</span>
-                                    <span class="project-level">👥 {{ project.level }}</span>
-                                    <span class="project-language">💻 {{ project.language }}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
-</section>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </ng-container>
+</main>

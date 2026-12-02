@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { faArrowRight, faChevronDown, faLocationDot } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'app-publications',
@@ -7,6 +8,9 @@ import { HttpClient } from '@angular/common/http';
   styleUrls: ['./publications.component.css']
 })
 export class PublicationsComponent implements OnInit {
+  faArrowRight = faArrowRight;
+  faChevronDown = faChevronDown;
+  faLocationDot = faLocationDot;
   expandedPublications: Set<any> = new Set();
   publications: any[] = [];
   groupedPublications: { year: string; publications: any[] }[] = [];
@@ -60,9 +64,9 @@ export class PublicationsComponent implements OnInit {
   getPublicationTypeLabel(pub: any): string {
     const type = pub.type || 'conference';
     const labels: { [key: string]: string } = {
-      'conference': '📌 Conference',
-      'workshop': '📝 Workshop',
-      'journal': '📚 Journal'
+      'conference': 'Conference',
+      'workshop': 'Workshop',
+      'journal': 'Journal'
     };
     return labels[type] || 'Publication';
   }

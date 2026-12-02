@@ -1,7 +1,5 @@
 import { Component } from '@angular/core';
-
-import { faTwitter, faGithub, faLinkedin, faFacebook, faResearchgate, faStackOverflow } from '@fortawesome/free-brands-svg-icons';
-import { faGraduationCap } from '@fortawesome/free-solid-svg-icons';
+import { faBars, faXmark, faFileArrowDown } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'app-navigation-bar',
@@ -9,12 +7,20 @@ import { faGraduationCap } from '@fortawesome/free-solid-svg-icons';
   styleUrls: ['./navigation-bar.component.css']
 })
 export class NavigationBarComponent {
-  faTwitter = faTwitter;
-  faLinkedin = faLinkedin;
-  faResearchgate = faResearchgate;
-  faGithub = faGithub;
-  faFacebook = faFacebook;
-  faStackOverflow = faStackOverflow;
-  faGraduationCap = faGraduationCap;
+  faBars = faBars;
+  faXmark = faXmark;
+  faFileArrowDown = faFileArrowDown;
+  open = false;
 
+  links = [
+    { path: '/', label: 'About' },
+    { path: '/publications', label: 'Publications' },
+    { path: '/projects', label: 'Projects' },
+    { path: '/teaching', label: 'Teaching' },
+    { path: '/posts-videos', label: 'Writing & Talks' },
+  ];
+
+  close(): void {
+    this.open = false;
+  }
 }

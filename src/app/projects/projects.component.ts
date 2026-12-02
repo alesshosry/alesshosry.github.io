@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { faArrowRight, faChevronDown } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'app-projects',
@@ -7,6 +8,8 @@ import { HttpClient } from '@angular/common/http';
   styleUrls: ['./projects.component.css']
 })
 export class ProjectsComponent implements OnInit {
+  faArrowRight = faArrowRight;
+  faChevronDown = faChevronDown;
   companies: any[] = [];
   expandedProjects: Set<any> = new Set();
   expandedCompanies: Set<any> = new Set();
@@ -14,19 +17,17 @@ export class ProjectsComponent implements OnInit {
   constructor(private http: HttpClient) { }
 
   ngOnInit(): void {
-    this.http.get('/assets/projects.json').subscribe((data: any) => {
-      this.companies = data;
-      // Expand all companies by default
-      this.companies.forEach(company => this.expandedCompanies.add(company));
-    });
+    this.http.get('/assets/projects.json').subscribe((data: any) => this.companies = data);
+  }
+
+  /** "INRIA - Between 2021 and 2024" -> { name: "INRIA", period: "Between 2021 and 2024" } */
+  splitName(raw: string): { name: string; period: string } {
+    const idx = (raw || '').lastIndexOf(' - ');
+    return idx < 0 ? { name: raw, period: '' } : { name: raw.slice(0, idx), period: raw.slice(idx + 3) };
   }
 
   toggleExpanded(project: any): void {
-    if (this.expandedProjects.has(project)) {
-      this.expandedProjects.delete(project);
-    } else {
-      this.expandedProjects.add(project);
-    }
+    this.toggle(this.expandedProjects, project);
   }
 
   isExpanded(project: any): boolean {
@@ -34,14 +35,14 @@ export class ProjectsComponent implements OnInit {
   }
 
   toggleCompanyExpanded(company: any): void {
-    if (this.expandedCompanies.has(company)) {
-      this.expandedCompanies.delete(company);
-    } else {
-      this.expandedCompanies.add(company);
-    }
+    this.toggle(this.expandedCompanies, company);
   }
 
   isCompanyExpanded(company: any): boolean {
     return this.expandedCompanies.has(company);
+  }
+
+  private toggle(set: Set<any>, item: any): void {
+    set.has(item) ? set.delete(item) : set.add(item);
   }
 }

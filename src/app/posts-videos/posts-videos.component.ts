@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { faArrowRight, faCalendar, faPlay } from '@fortawesome/free-solid-svg-icons';
+import { faLinkedin, faYoutube } from '@fortawesome/free-brands-svg-icons';
 
 interface PostItem {
     title: string;
@@ -27,6 +29,11 @@ interface PostsVideosData {
     styleUrls: ['./posts-videos.component.css']
 })
 export class PostsVideosComponent implements OnInit {
+    faArrowRight = faArrowRight;
+    faCalendar = faCalendar;
+    faPlay = faPlay;
+    faLinkedin = faLinkedin;
+    faYoutube = faYoutube;
     posts: PostItem[] = [];
     videos: VideoItem[] = [];
 
